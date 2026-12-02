@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>שאלון היכרות — שלומי</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE4;--card:#fff;--line:#E3DACA;--ink:#1f2a2e;--muted:#6b6458;--acc:#1A9C8C;--acc2:#E3F0EA;--warn:#8A5200}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 120px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+header .sec{font-size:14px;color:var(--muted)}
+header .cnt{font-size:13px;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h1{font-size:26px;margin:0 0 10px}
+h2{font-size:21px;margin:0 0 6px;line-height:1.35}
+.hint{color:var(--muted);font-size:15px;margin:0 0 14px}
+input[type=text],input[type=number],input[type=tel],textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdf9;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:120px;resize:vertical}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fffdf9;user-select:none}
+.opt.on{border-color:var(--acc);background:var(--acc2)}
+.opt input{display:none}
+.opt .box{width:22px;height:22px;flex:none;border:2px solid #b9ad97;border-radius:50%;display:grid;place-items:center}
+.opt.multi .box{border-radius:6px}
+.opt.on .box{border-color:var(--acc);background:var(--acc)}
+.opt.on .box:after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.other{margin-top:10px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{border:1.5px dashed var(--line);border-radius:14px;padding:12px;position:relative;background:#fffdf9}
+.row label{display:block;font-size:13px;color:var(--muted);margin:6px 0 3px}
+.row .del{position:absolute;left:8px;top:6px;border:0;background:none;color:#a33;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid input{padding:10px 6px;text-align:center}
+.add{margin-top:10px;border:1.5px dashed var(--acc);color:var(--acc);background:none;border-radius:12px;padding:11px;width:100%;font:inherit;cursor:pointer}
+nav.foot{position:fixed;bottom:0;left:0;right:0;background:rgba(245,239,228,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+nav.foot .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+button.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 18px;cursor:pointer}
+.primary{background:var(--acc);color:#fff;flex:1}
+.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)!important}
+.skip{background:none;color:var(--muted);font-weight:500!important;padding:14px 8px!important}
+.saved{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
+.sum h3{margin:22px 0 8px;font-size:18px;color:var(--acc)}
+.sum .it{border-bottom:1px solid var(--line);padding:8px 0}
+.sum .q{font-size:14px;color:var(--muted)}
+.sum .a{white-space:pre-wrap}
+.sum .ed{float:left;font-size:13px;color:var(--acc);background:none;border:0;cursor:pointer;font:inherit}
+.empty{color:#b3a68f;font-style:italic}
+.err{color:#a33;font-size:14px;margin-top:8px}
+.note{background:#FFF3DF;border-radius:12px;padding:12px 14px;font-size:15px;color:var(--warn);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="sec" id="sec"></span><span class="cnt" id="cnt"></span></header>
+  <div class="bar"><i id="bar"></i></div>
+  <main id="app"></main>
+  <div class="saved" id="saved"></div>
+</div>
+<nav class="foot" id="foot"><div class="in" id="footIn"></div></nav>
+
+<script>
+/* ===== הגדרות שמירה (טבלה זמנית — למחוק אחרי שימוש) ===== */
+var SB_URL='https://gnegbhpnoolemfwxlvpw.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZWdiaHBub29sZW1md3hsdnB3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1NjM2MDcsImV4cCI6MjEwOTEzOTYwN30.-eMWd0Vfgiii514uSpv1D_c2tdN_TQlIAB50g0QT_UE';
+var LS='shlomi_intake_v1';
+
+/* ===== השאלות ===== */
+var YN=['כן','לא'];
+function has(v,x){return Array.isArray(v)?v.indexOf(x)>-1:v===x}
+var Q=[
+/* --- עליך --- */
+{s:'עליך',id:'name',t:'text',q:'נתחיל בקטנה — איך קוראים לך (שם מלא)?',req:1},
+{s:'עליך',id:'phone',t:'tel',q:'מה מספר הטלפון שלקוחות יתקשרו אליו?',req:1},
+{s:'עליך',id:'wa_same',t:'one',q:'הוואטסאפ על אותו מספר?',o:YN},
+{s:'עליך',id:'wa',t:'tel',q:'מה מספר הוואטסאפ?',if:function(a){return a.wa_same==='לא'}},
+{s:'עליך',id:'years',t:'number',q:'כמה שנים אתה מעסה?'},
+{s:'עליך',id:'training',t:'area',q:'איפה למדת ואילו תעודות/הכשרות יש לך?',h:'למשל: קורס עיסוי שוודי במכללת X, רפלקסולוגיה, עיסוי רקמות עמוק...'},
+{s:'עליך',id:'bio',t:'area',q:'ספר קצת על עצמך — למה התחלת לעסות ומה מניע אותך?',h:'כתוב חופשי, כמו שהיית מספר ללקוח חדש. אנחנו נערוך את זה לטקסט לאתר.'},
+{s:'עליך',id:'photos',t:'one',q:'יש לך תמונות טובות שלך ושל מקום הטיפול?',o:['כן, יש תמונות טובות','יש כמה, לא מקצועיות','אין — צריך לצלם']},
+
+/* --- שירותים --- */
+{s:'שירותים ומחירים',id:'services',t:'services',q:'אילו סוגי עיסויים אתה נותן, ובכמה?',h:'הוסף שורה לכל סוג עיסוי. במחירים — מלא רק את המשכים שאתה נותן (השאר ריק).'},
+{s:'שירותים ומחירים',id:'combo',t:'one',q:'אתה עושה עיסויים משולבים (כמה טכניקות בטיפול אחד)?',o:YN},
+{s:'שירותים ומחירים',id:'combo_d',t:'area',q:'אילו שילובים ובכמה?',if:function(a){return a.combo==='כן'}},
+{s:'שירותים ומחירים',id:'addons',t:'many',q:'אילו תוספות אפשר להציע ללקוח לפני שהוא מסיים להזמין?',o:['הארכה ב-15 דקות','שמנים ארומטיים','אבנים חמות','עיסוי כפות רגליים','עיסוי ראש ופנים','כוסות רוח','בלי תוספות'],other:1},
+{s:'שירותים ומחירים',id:'addons_p',t:'area',q:'כמה עולה כל תוספת?',if:function(a){return a.addons&&a.addons.length&&!has(a.addons,'בלי תוספות')}},
+{s:'שירותים ומחירים',id:'packages',t:'one',q:'יש לך (או תרצה שיהיו) כרטיסיות או חבילות?',h:'למשל: 5 עיסויים במחיר של 4.',o:['כן, כבר יש','רוצה שיהיו','לא']},
+{s:'שירותים ומחירים',id:'packages_d',t:'list',q:'פרט את החבילות',f:['שם החבילה','מה כוללת','מחיר','תוקף'],if:function(a){return a.packages&&a.packages!=='לא'}},
+{s:'שירותים ומחירים',id:'vouchers',t:'one',q:'לאפשר לקנות שובר מתנה (עיסוי במתנה)?',o:['כן','לא','לא בטוח']},
+{s:'שירותים ומחירים',id:'vouchers_d',t:'area',q:'איך ייראו השוברים?',h:'על אילו עיסויים/סכומים, כמה זמן תקף, אפשר להעביר לאדם אחר?',if:function(a){return a.vouchers==='כן'}},
+
+/* --- מיקום --- */
+{s:'מיקום',id:'where',t:'one',q:'איפה אתה נותן טיפולים?',o:['רק אצלי (קליניקה בבית)','רק אצל הלקוח','גם וגם'],req:1},
+{s:'מיקום',id:'clinic_addr',t:'text',q:'מה הכתובת של הקליניקה?',h:'הכתובת המלאה תוצג רק ללקוח שקבע תור.',if:function(a){return a.where&&a.where!=='רק אצל הלקוח'}},
+{s:'מיקום',id:'clinic_d',t:'area',q:'תאר את מקום הטיפול',h:'חניה, קומה/מדרגות, נגישות, מקלחת, כניסה נפרדת, אווירה...',if:function(a){return a.where&&a.where!=='רק אצל הלקוח'}},
+{s:'מיקום',id:'areas',t:'list',q:'לאילו יישובים/אזורים אתה מגיע, ובכמה זה עולה?',h:'שורה לכל אזור. "זמן נסיעה" — בכיוון אחד, בדקות.',f:['יישוב / אזור','תוספת מחיר (₪)','זמן נסיעה (דק\')'],if:function(a){return a.where&&a.where!=='רק אצלי (קליניקה בבית)'}},
+{s:'מיקום',id:'home_bed',t:'one',q:'כשאתה מגיע ללקוח — אתה מביא מיטת טיפולים?',o:['כן, תמיד','לפי הצורך','לא'],if:function(a){return a.where&&a.where!=='רק אצלי (קליניקה בבית)'}},
+{s:'מיקום',id:'home_min',t:'text',q:'יש משך או מחיר מינימלי להגעה ללקוח?',h:'למשל: רק טיפול של 60 דקות ומעלה.',if:function(a){return a.where&&a.where!=='רק אצלי (קליניקה בבית)'}},
+
+/* --- זמינות --- */
+{s:'זמינות',id:'work',t:'one',q:'מה המצב שלך כרגע?',o:['עובד בעבודה נוספת, מעסה בזמנים פנויים','מעסה במשרה מלאה']},
+{s:'זמינות',id:'days',t:'many',q:'באילו ימים אתה בדרך כלל זמין?',o:['ראשון','שני','שלישי','רביעי','חמישי','שישי','מוצאי שבת']},
+{s:'זמינות',id:'hours',t:'text',q:'ובאילו שעות בערך?',h:'למשל: 17:00–22:00 בימי חול, 9:00–13:00 בשישי.'},
+{s:'זמינות',id:'buffer',t:'one',q:'כמה זמן מנוחה והכנה אתה צריך בין טיפול לטיפול?',o:['10 דקות','15 דקות','20 דקות','30 דקות'],other:1},
+{s:'זמינות',id:'lead',t:'one',q:'כמה זמן מראש (לפחות) לקוח יכול לקבוע?',o:['גם שעה לפני — אם החלון פתוח','3 שעות לפני','יום לפני'],other:1},
+{s:'זמינות',id:'horizon',t:'one',q:'כמה רחוק קדימה לפתוח את היומן?',o:['שבוע','שבועיים','חודש','חודשיים']},
+{s:'זמינות',id:'maxday',t:'number',q:'מקסימום כמה טיפולים ביום מתאים לך?'},
+{s:'זמינות',id:'approve',t:'one',q:'איך תורים חדשים ייקבעו?',o:['אוטומטית — מי שתופס לוקח','כל תור מחכה לאישור שלי','תלוי — אחליט לכל חלון זמן']},
+{s:'זמינות',id:'gender',t:'one',q:'את מי אתה מטפל?',o:['גברים ונשים','רק גברים','נשים — רק במצבים מסוימים'],other:1},
+
+/* --- ביטולים ותשלום --- */
+{s:'ביטולים ותשלום',id:'cancel',t:'one',q:'עד כמה זמן לפני הטיפול אפשר לבטל בלי בעיה?',o:['2 שעות','6 שעות','12 שעות','24 שעות','48 שעות']},
+{s:'ביטולים ותשלום',id:'late',t:'one',q:'ומה קורה בביטול מאוחר או כשלקוח לא מגיע?',o:['כלום — רק מבקשים להודיע','תשלום חלקי בפעם הבאה','תשלום מלא בפעם הבאה','חסימה מקביעה אונליין אחרי פעמיים'],other:1},
+{s:'ביטולים ותשלום',id:'tardy',t:'one',q:'לקוח מאחר — מה עושים?',o:['הטיפול מתקצר, מחיר מלא','מאריך אם יש לי זמן אחריו']},
+{s:'ביטולים ותשלום',id:'pay',t:'many',q:'איך אפשר לשלם לך במקום?',o:['מזומן','ביט','פייבוקס','העברה בנקאית','כרטיס אשראי']},
+{s:'ביטולים ותשלום',id:'receipt',t:'one',q:'אתה מוציא קבלות?',o:['כן','עדיין לא, אבל מתכנן','לא']},
+
+/* --- הצהרת בריאות --- */
+{s:'הצהרת בריאות',id:'health',t:'many',q:'על מה הצהרת הבריאות צריכה לשאול?',h:'סמנתי מראש את הנפוצים — הורד או הוסף.',o:['הריון','לחץ דם','מחלות לב','סוכרת','ניתוחים בשנה האחרונה','פציעות / שברים','בעיות עור / פצעים','אלרגיה לשמנים / קרמים','תרופות לדילול דם','כאבים כרוניים','דברים שקשה לך / טריגרים (רגשי)','אזורים שאסור לגעת בהם'],def:['הריון','לחץ דם','מחלות לב','ניתוחים בשנה האחרונה','פציעות / שברים','אלרגיה לשמנים / קרמים','תרופות לדילול דם','אזורים שאסור לגעת בהם'],other:1},
+{s:'הצהרת בריאות',id:'nogo',t:'area',q:'יש מצבים שבהם אתה לא מטפל בכלל, או רק עם אישור רופא?'},
+
+/* --- קהלים ובידול --- */
+{s:'קהלים ובידול',id:'aud',t:'many',q:'למי העיסויים שלך מתאימים במיוחד?',o:['קהל כללי','פגועי גוף','פגועי נפש / פוסט-טראומה','ספורטאים','נשים בהריון','גיל שלישי'],other:1},
+{s:'קהלים ובידול',id:'body',t:'area',q:'איך אתה עובד עם פגועי גוף?',h:'ניסיון, התאמות, מה אתה עושה אחרת, עם אילו פגיעות עבדת.',if:function(a){return has(a.aud,'פגועי גוף')}},
+{s:'קהלים ובידול',id:'mind',t:'many',q:'מה אתה עושה כדי שפגועי נפש ירגישו בטוחים?',o:['שואל לפני כל מגע חדש','אפשר להישאר עם בגדים','אפשר לעצור בכל רגע','בחירת מוזיקה / שקט','בחירת תאורה','אפשר להגיע עם מלווה','הסבר מראש על כל הטיפול'],other:1,if:function(a){return has(a.aud,'פגועי נפש / פוסט-טראומה')}},
+{s:'קהלים ובידול',id:'mind_d',t:'area',q:'משהו נוסף על העבודה שלך עם פגועי נפש?',if:function(a){return has(a.aud,'פגועי נפש / פוסט-טראומה')}},
+{s:'קהלים ובידול',id:'funds',t:'one',q:'אתה מוכר / עובד עם גוף שמממן טיפולים?',h:'משרד הביטחון, ביטוח לאומי, קופות חולים, ביטוחים.',o:['כן','לא','רוצה לבדוק את זה']},
+{s:'קהלים ובידול',id:'funds_d',t:'text',q:'עם מי?',if:function(a){return a.funds==='כן'}},
+{s:'קהלים ובידול',id:'unique',t:'area',q:'מה מייחד אותך לעומת מעסים אחרים?',h:'זה הבסיס למסר השיווקי. אין תשובה לא נכונה.'},
+{s:'קהלים ובידול',id:'say',t:'area',q:'מה לקוחות הכי אומרים עליך אחרי טיפול?'},
+
+/* --- שיווק --- */
+{s:'שיווק',id:'testi',t:'one',q:'יש לך המלצות כתובות מלקוחות?',o:['כן, אשלח לאבישי','מעט','אין — נאסוף']},
+{s:'שיווק',id:'faq',t:'area',q:'אילו שאלות לקוחות שואלים אותך הכי הרבה?',h:'כל שאלה בשורה. אם אתה רוצה — גם התשובה.'},
+{s:'שיווק',id:'new_offer',t:'one',q:'לתת הטבה ללקוח חדש?',o:YN},
+{s:'שיווק',id:'new_offer_d',t:'text',q:'איזו הטבה?',h:'למשל: 10% הנחה / 15 דקות מתנה.',if:function(a){return a.new_offer==='כן'}},
+{s:'שיווק',id:'ret_offer',t:'one',q:'ולקוח חוזר או "חבר מביא חבר"?',o:YN},
+{s:'שיווק',id:'ret_offer_d',t:'text',q:'איזו הטבה?',if:function(a){return a.ret_offer==='כן'}},
+{s:'שיווק',id:'social',t:'area',q:'יש לך עמודים ברשתות או בגוגל?',h:'פייסבוק, אינסטגרם, טיקטוק, Google Business — הדבק קישורים.'},
+
+/* --- התראות --- */
+{s:'התראות',id:'notify',t:'many',q:'איך תרצה לקבל התראות על תורים?',o:['התראה מהאפליקציה (Push)','ביומן של האייפון','בוואטסאפ'],def:['התראה מהאפליקציה (Push)','ביומן של האייפון','בוואטסאפ']},
+{s:'התראות',id:'morning',t:'text',q:'באיזו שעה לשלוח לך את דוח הבוקר?',h:'סיכום כל הטיפולים של היום.',ph:'07:00'},
+{s:'התראות',id:'before',t:'one',q:'כמה זמן לפני כל טיפול להזכיר לך?',o:['15 דקות','30 דקות','שעה']},
+{s:'התראות',id:'client_rem',t:'one',q:'לשלוח גם ללקוח תזכורת?',o:['יום לפני','שעתיים לפני','גם וגם','לא']},
+
+/* --- מיתוג --- */
+{s:'מיתוג',id:'brand',t:'area',q:'יש לך רעיונות לשם העסק?',h:'גם רעיונות חצי-אפויים. אפשר לדלג.'},
+{s:'מיתוג',id:'feel',t:'many',q:'איזו תחושה האתר צריך לשדר?',o:['רגוע','מקצועי','חם ואישי','יוקרתי','טבעי','ספורטיבי']},
+{s:'מיתוג',id:'colors',t:'text',q:'צבעים שאתה אוהב — או שממש לא?'},
+{s:'מיתוג',id:'more',t:'area',q:'משהו נוסף שחשוב לך שנדע?'}
+];
+
+/* ===== מצב ===== */
+var st=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(LS));if(s&&s.id)return s}catch(e){}
+  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)});
+  return {id:id,a:{},pos:-1,done:false}}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function vis(){return Q.filter(function(q){return !q.if||q.if(st.a)})}
+var saveT=null;
+function sync(now){clearTimeout(saveT);saveT=setTimeout(push,now?0:800)}
+function push(){
+  var v=vis(),cur=v[st.pos];setSaved('שומר…');
+  fetch(SB_URL+'/rest/v1/rpc/save_shlomi_intake',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_id:st.id,p_answers:clean(),p_step:cur?cur.id:(st.done?'done':'summary'),p_completed:!!st.done})})
+  .then(function(r){setSaved(r.ok?'✓ נשמר':'לא נשמר בשרת — התשובות שמורות במכשיר')})
+  .catch(function(){setSaved('אין חיבור — התשובות שמורות במכשיר')});
+}
+function clean(){var o={},v=vis();v.forEach(function(q){if(st.a[q.id]!==undefined)o[q.id]=st.a[q.id];if(st.a[q.id+'_other'])o[q.id+'_other']=st.a[q.id+'_other']});return o}
+function setSaved(t){document.getElementById('saved').textContent=t}
+
+/* ===== תצוגה ===== */
+var app=document.getElementById('app'),foot=document.getElementById('footIn');
+function el(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+  (kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+function btn(cls,text,fn){return el('button',{type:'button','class':'btn '+cls,text:text,onclick:fn})}
+
+function render(){
+  var v=vis();window.scrollTo(0,0);app.innerHTML='';foot.innerHTML='';
+  if(st.pos<0)return intro();
+  if(st.pos>=v.length)return summary();
+  var q=v[st.pos];
+  document.getElementById('sec').textContent=q.s;
+  document.getElementById('cnt').textContent=(st.pos+1)+' / '+v.length;
+  document.getElementById('bar').style.width=(st.pos/v.length*100)+'%';
+  if(q.def&&st.a[q.id]===undefined)st.a[q.id]=q.def.slice();
+  var c=el('div',{'class':'card'},[el('h2',{text:q.q}),q.h?el('p',{'class':'hint',text:q.h}):null]);
+  c.appendChild(input(q));
+  var err=el('div',{'class':'err'});c.appendChild(err);
+  app.appendChild(c);
+  foot.appendChild(btn('ghost','→ חזרה',function(){st.pos--;persist();render()}));
+  if(!q.req)foot.appendChild(btn('skip','דלג',function(){go(1)}));
+  foot.appendChild(btn('primary',st.pos===v.length-1?'לסיכום ✓':'הבא ←',function(){
+    if(q.req&&empty(st.a[q.id])){err.textContent='את זה אנחנו צריכים 🙂';return}go(1)}));
+  var f=app.querySelector('input[type=text],input[type=tel],input[type=number],textarea');if(f&&window.innerWidth>700)f.focus();
+}
+function go(d){st.pos+=d;persist();sync();render()}
+function empty(v){return v===undefined||v===''||(Array.isArray(v)&&!v.length)}
+function setA(id,v){st.a[id]=v;persist();sync()}
+
+function input(q){
+  var v=st.a[q.id];
+  if(q.t==='text'||q.t==='tel'||q.t==='number'){
+    var i=el('input',{type:q.t,value:v||'',placeholder:q.ph||'',inputmode:q.t==='number'?'numeric':(q.t==='tel'?'tel':'text'),
+      oninput:function(){setA(q.id,i.value)},onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();document.querySelector('.primary').click()}}});
+    if(q.t==='tel')i.setAttribute('dir','ltr');return i}
+  if(q.t==='area'){var t=el('textarea',{oninput:function(){setA(q.id,t.value)}});t.value=v||'';return t}
+  if(q.t==='one'||q.t==='many'){
+    var multi=q.t==='many',box=el('div',{'class':'opts'}),cur=multi?(v||[]):v;
+    var opts=q.o.slice();if(q.other)opts.push('אחר');
+    var oth=el('input',{type:'text','class':'other',placeholder:'פרט…',value:st.a[q.id+'_other']||'',oninput:function(){setA(q.id+'_other',oth.value)}});
+    opts.forEach(function(o){
+      var on=multi?cur.indexOf(o)>-1:cur===o;
+      var d=el('div',{'class':'opt'+(multi?' multi':'')+(on?' on':''),role:multi?'checkbox':'radio','aria-checked':on?'true':'false',tabindex:'0'},[el('span',{'class':'box'}),el('span',{text:o})]);
+      function tog(){
+        if(multi){var a=(st.a[q.id]||[]).slice(),k=a.indexOf(o);if(k>-1)a.splice(k,1);else a.push(o);
+          if(o==='בלי תוספות'&&k<0)a=['בלי תוספות'];else if(o!=='בלי תוספות'){var n=a.indexOf('בלי תוספות');if(n>-1)a.splice(n,1)}
+          setA(q.id,a);render()}
+        else{setA(q.id,o);if(o==='אחר')render();else setTimeout(function(){go(1)},180)}}
+      d.addEventListener('click',tog);d.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}});
+      box.appendChild(d)});
+    if(q.other&&(multi?cur.indexOf('אחר')>-1:cur==='אחר'))box.appendChild(oth);
+    return box}
+  if(q.t==='services')return rowsUI(q,true);
+  if(q.t==='list')return rowsUI(q,false);
+}
+function rowsUI(q,svc){
+  var rows=st.a[q.id]||[{}],wrap=el('div');var list=el('div',{'class':'rows'});
+  function save(){setA(q.id,rows)}
+  rows.forEach(function(r,ix){
+    var row=el('div',{'class':'row'});
+    if(rows.length>1)row.appendChild(el('button',{type:'button','class':'del',text:'✕ הסר',onclick:function(){rows.splice(ix,1);save();render()}}));
+    function fld(key,label,ph){var i=el('input',{type:'text',value:r[key]||'',placeholder:ph||'',oninput:function(){r[key]=i.value;save()}});row.appendChild(el('label',{text:label}));row.appendChild(i);return i}
+    if(svc){
+      fld('name','שם העיסוי','למשל: עיסוי שוודי');
+      fld('desc','במשפט אחד — למי/למה הוא טוב','');
+      row.appendChild(el('label',{text:'מחיר (₪) לפי משך'}));
+      var g=el('div',{'class':'grid'});
+      [['45',"45 דק'"],['60',"60 דק'"],['90',"90 דק'"],['120',"120 דק'"]].forEach(function(p){
+        var i=el('input',{type:'number',inputmode:'numeric',placeholder:p[1],value:(r.p&&r.p[p[0]])||'',oninput:function(){r.p=r.p||{};r.p[p[0]]=i.value;save()}});g.appendChild(i)});
+      row.appendChild(g);
+    }else q.f.forEach(function(name,k){fld('f'+k,name)});
+    list.appendChild(row)});
+  wrap.appendChild(list);
+  wrap.appendChild(el('button',{type:'button','class':'add',text:svc?'+ הוסף עיסוי':'+ הוסף שורה',onclick:function(){rows.push({});save();render()}}));
+  return wrap}
+
+function intro(){
+  document.getElementById('sec').textContent='';document.getElementById('cnt').textContent='';document.getElementById('bar').style.width='0';
+  var started=Object.keys(st.a).length>0;
+  app.appendChild(el('div',{'class':'card'},[
+    el('h1',{text:'היי שלומי 👋'}),
+    el('p',{text:'זה שאלון קצר שיעזור לנו לבנות לך את האתר והאפליקציה לקביעת תורים.'}),
+    el('p',{text:'שאלה אחת בכל פעם. השאלות מתאימות את עצמן לתשובות שלך, כך שתראה רק מה שרלוונטי.'}),
+    el('p',{text:'⏱ בערך 15–20 דקות. הכל נשמר אוטומטית — אפשר לעצור ולהמשיך אחר כך מאותו מכשיר.'}),
+    el('p',{text:'לא בטוח במשהו? לחץ "דלג" ונחזור לזה ביחד.'}),
+    el('div',{'class':'note',text:'אין צורך לכתוב יפה — כתוב כמו שאתה מדבר. אנחנו נעשה את הניסוח.'})]));
+  foot.appendChild(btn('primary',started?'להמשיך מאיפה שעצרתי ←':'מתחילים ←',function(){st.pos=started?Math.min(st.lastPos||0,vis().length):0;persist();render()}));
+}
+
+function fmt(q,v){
+  if(empty(v))return null;
+  if(q.t==='services')return v.filter(function(r){return r.name}).map(function(r){var p=r.p||{};var pr=Object.keys(p).filter(function(k){return p[k]}).map(function(k){return k+" דק' — "+p[k]+'₪'}).join(' | ');return '• '+r.name+(r.desc?' ('+r.desc+')':'')+(pr?'\n   '+pr:'')}).join('\n')||null;
+  if(q.t==='list')return v.filter(function(r){return Object.keys(r).some(function(k){return r[k]})}).map(function(r){return '• '+q.f.map(function(n,k){return r['f'+k]?n+': '+r['f'+k]:''}).filter(Boolean).join(' · ')}).join('\n')||null;
+  var s=Array.isArray(v)?v.join(', '):String(v);
+  if(st.a[q.id+'_other']&&(has(v,'אחר')))s+=' — '+st.a[q.id+'_other'];
+  return s}
+function asText(){var v=vis(),out=['שאלון היכרות — שלומי',''],sec='';
+  v.forEach(function(q){if(q.s!==sec){sec=q.s;out.push('','== '+sec+' ==')}var a=fmt(q,st.a[q.id]);out.push(q.q,'  '+(a||'— (לא נענה)'))});return out.join('\n')}
+
+function summary(){
+  st.lastPos=0;var v=vis();
+  document.getElementById('sec').textContent='סיכום';document.getElementById('cnt').textContent='';document.getElementById('bar').style.width='100%';
+  var c=el('div',{'class':'card sum'},[el('h1',{text:st.done?'תודה רבה! 🙏':'כמעט סיימנו'}),
+    el('p',{'class':'hint',text:st.done?'התשובות נשלחו. אפשר עדיין לתקן — כל שינוי נשמר אוטומטית.':'עבור על התשובות. אפשר לתקן כל דבר בלחיצה על "תקן". בסוף לחץ "סיימתי".'})]);
+  var sec='',missing=0;
+  v.forEach(function(q,ix){
+    if(q.s!==sec){sec=q.s;c.appendChild(el('h3',{text:sec}))}
+    var a=fmt(q,st.a[q.id]);if(!a)missing++;
+    c.appendChild(el('div',{'class':'it'},[el('button',{type:'button','class':'ed',text:'תקן',onclick:function(){st.pos=ix;persist();render()}}),
+      el('div',{'class':'q',text:q.q}),el('div',{'class':'a'+(a?'':' empty'),text:a||'דילגת — נשלים ביחד'})]))});
+  app.appendChild(c);
+  if(missing)app.insertBefore(el('div',{'class':'note',text:'דילגת על '+missing+' שאלות. זה בסדר — נשלים אותן יחד בשיחה.'}),c);
+  foot.appendChild(btn('ghost','→ חזרה',function(){st.pos=v.length-1;persist();render()}));
+  foot.appendChild(btn('ghost','העתק',function(){var t=asText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){setSaved('✓ הועתק')},function(){setSaved('לא הצלחתי להעתיק')})}));
+  foot.appendChild(btn('primary',st.done?'✓ נשלח':'סיימתי ✓',function(){st.done=true;persist();sync(true);render()}));
+}
+window.addEventListener('beforeunload',function(){if(st.pos>=0&&st.pos<vis().length){st.lastPos=st.pos;persist()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){st.lastPos=Math.max(0,st.pos);persist()}});
+render();
+</script>
+</body>
+</html>
