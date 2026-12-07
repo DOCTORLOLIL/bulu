@@ -55,6 +55,10 @@ h2{font-size:24px;margin:48px 0 18px}
 .todo{background:#FFF3DF;border:1px dashed var(--acc);border-radius:8px;padding:2px 8px;color:#8A5200;font-size:14px}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .contact a{border:1px solid var(--line);border-radius:99px;padding:7px 16px;color:var(--ink);text-decoration:none;font-size:15px}
+.news{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.month b{font-size:17px}
+.month ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut);font-size:15px}
+.month li{margin:6px 0}
 .card.more{background:transparent;border:2px dashed var(--line);align-items:center;justify-content:center;text-align:center;min-height:200px}
 .card.more b{font-size:18px}
 .soonwrap{position:relative;display:inline-block}
@@ -81,6 +85,18 @@ footer{margin:56px 0 28px;padding-top:20px;border-top:1px solid var(--line);colo
 
 <h2 data-he="הפרויקטים" data-en="Projects"></h2>
 <div class="grid" id="grid"></div>
+
+<!-- "What's new": add the newest month at the top of the list, 3-4 short lines. -->
+<h2 data-he="מה חדש" data-en="What's new"></h2>
+<div class="news">
+<div class="month"><b data-he="נובמבר 2026" data-en="November 2026"></b>
+<ul>
+<li data-he="עלו שני אתרים חדשים: מחוללים (tools.bulu.ltd), שבו כותבים קורות חיים ותכנית עסקית בעזרת AI, ו-GTA 6 בעברית, מדריך מלא למשחק." data-en="Two new sites went live: Generators (tools.bulu.ltd) for writing a CV and a business plan with AI, and GTA 6 in Hebrew, a full game guide."></li>
+<li data-he="כארדיסטאן, אלבומי קלפים דיגיטליים לקהילות, עבר לכתובת משלו: cardistan.bulu.ltd." data-en="Cardistan, digital card albums for communities, moved to its own address: cardistan.bulu.ltd."></li>
+<li data-he="שני פרויקטים חדשים בפיתוח: KITCHEN, אפליקציה שעוזרת לבתי תמחוי לשים לב למי שהפסיק להגיע, וכולםפה, אפליקציה שמחברת בין אומנים למעריצים." data-en="Two new projects in development: KITCHEN, an app that helps soup kitchens notice when someone stops coming, and Kulampo, an app connecting artists and fans."></li>
+<li data-he="לכל האתרים נוספה הצהרת נגישות משותפת." data-en="All sites now share one accessibility statement."></li>
+</ul></div>
+</div>
 
 <footer><span>&copy; 2026 bulu.ltd</span><a href="/accessibility/" style="color:var(--mut)" data-he="הצהרת נגישות" data-en="Accessibility statement"></a></footer>
 </div>
