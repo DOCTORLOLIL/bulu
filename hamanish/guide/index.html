@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>מדריך חיבור ליוטיוב – המעניש | bulu.ltd</title>
+<meta name="description" content="מדריך צעד אחר צעד לחיבור המעניש ליוטיוב: יצירת מפתח Google, חיבור חשבון הבוט, התחברות לשידור והתראות ב-OBS.">
+<link rel="canonical" href="https://bulu.ltd/hamanish/guide/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--bg:#F5EFE4;--ink:#14201C;--mut:#4A5953;--card:#fff;--line:#E3DACA;--grn:#075B4B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,"Segoe UI",Arial,sans-serif;line-height:1.7;font-size:17px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{inset-inline-start:8px}
+main{max-width:820px;margin:0 auto;padding:24px 20px 56px}
+a{color:var(--grn);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #FF8A00;outline-offset:2px;border-radius:4px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:16px 0 6px}
+h2{font-size:22px;margin:36px 0 6px}
+.lead{color:var(--mut);font-size:19px}
+ol{padding-inline-start:22px}
+li{margin:4px 0}
+figure{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{color:var(--mut);font-size:15px;margin-top:6px}
+code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:embed}
+.note{background:#FFF7E0;border:1px solid #F1DFA6;border-radius:12px;padding:12px 16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<main id="main">
+<a href="/hamanish/">→ חזרה לדף של המעניש</a>
+<h1>מדריך: חיבור המעניש ליוטיוב</h1>
+<p class="lead">ההגדרה נעשית פעם אחת וכוללת שישה שלבים. לוקח בערך 10 דקות.</p>
+<p class="note">כל סטרימר יוצר מפתח Google משלו. ככה המכסה היומית של יוטיוב שייכת רק לכם ולא מתחלקת עם אחרים. זה חינם.</p>
+
+<h2>שלב 1: פרויקט ב-Google Cloud</h2>
+<ol>
+<li>נכנסים ל-<a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com</a> עם חשבון Google.</li>
+<li>יוצרים פרויקט חדש, למשל בשם <code>hamanish</code>. אפשר גם להשתמש בפרויקט קיים.</li>
+</ol>
+
+<h2>שלב 2: הפעלת YouTube Data API v3</h2>
+<ol>
+<li>נכנסים לדף של <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">YouTube Data API v3</a> ובודקים שלמעלה נבחר הפרויקט הנכון.</li>
+<li>לוחצים <b>Enable</b>. בסיום מופיע הכיתוב "API Enabled".</li>
+</ol>
+<figure><img src="img/1-api.jpg" alt="דף YouTube Data API v3 ב-Google Cloud, עם הכיתוב API Enabled ליד כפתור Manage" width="800" height="308" loading="lazy"><figcaption>כך זה נראה אחרי ההפעלה.</figcaption></figure>
+
+<h2>שלב 3: מסך ההסכמה (Google Auth Platform)</h2>
+<ol>
+<li>נכנסים ל-<a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a> ולוחצים <b>Get started</b>.</li>
+<li><b>App Information:</b> בשם האפליקציה כותבים <code>Hamanish</code>, בוחרים את המייל שלכם ולוחצים Next.</li>
+</ol>
+<figure><img src="img/2-app-info.jpg" alt="שלב App Information: שדה App name עם הערך Hamanish ושדה מייל תמיכה" width="667" height="360" loading="lazy"><figcaption>שם האפליקציה ומייל לתמיכה.</figcaption></figure>
+<ol start="3">
+<li><b>Audience:</b> בוחרים <b>External</b> ולוחצים Next.</li>
+</ol>
+<figure><img src="img/3-audience.jpg" alt="שלב Audience עם שתי אפשרויות: Internal ו-External" width="667" height="582" loading="lazy"><figcaption>בוחרים External.</figcaption></figure>
+<ol start="4">
+<li><b>Contact Information:</b> כותבים את המייל שלכם ולוחצים Next.</li>
+<li>מסמנים הסכמה למדיניות של Google ולוחצים <b>Create</b>.</li>
+</ol>
+
+<h2>שלב 4: מעבר ל-In production</h2>
+<p>בלי השלב הזה, Google מנתקת את הבוט כל 7 ימים.</p>
+<ol>
+<li>בתפריט <b>Branding</b>, בשדה Application home page כותבים <code>https://bulu.ltd/hamanish/</code>. בשדה Privacy policy כותבים <code>https://bulu.ltd/hamanish/privacy/</code>. ב-Authorized domains מוסיפים <code>bulu.ltd</code>. לוחצים Save.</li>
+<li>בתפריט <b>Audience</b> לוחצים <b>Publish app</b> ואז <b>Confirm</b>.</li>
+</ol>
+<figure><img src="img/5-production.jpg" alt="חלון Push to production עם הכפתורים Cancel ו-Confirm" width="480" height="220" loading="lazy"><figcaption>מאשרים מעבר ל-production.</figcaption></figure>
+
+<h2>שלב 5: יצירת המפתח (Client)</h2>
+<ol>
+<li>בתפריט <b>Clients</b> לוחצים <b>Create client</b>.</li>
+<li>ב-Application type בוחרים <b>Desktop app</b> ולוחצים <b>Create</b>.</li>
+<li>מעתיקים את ה-<b>Client ID</b> ואת ה-<b>Client Secret</b>. את ה-Secret רואים רק פעם אחת.</li>
+</ol>
+<figure><img src="img/4-client.jpg" alt="טופס Create OAuth client ID, ובו Application type מוגדר ל-Desktop app" width="588" height="358" loading="lazy"><figcaption>סוג המפתח: Desktop app.</figcaption></figure>
+
+<h2>שלב 6: חיבור במעניש</h2>
+<ol>
+<li>במעניש נכנסים להגדרות ⚙ ובוחרים בלשונית <b>יוטיוב</b>. מדביקים את ה-Client ID ואת ה-Client Secret.</li>
+<li>לוחצים <b>חבר את חשבון הבוט</b>. נפתח דפדפן, ובו מתחברים ובוחרים את <b>ערוץ</b> היוטיוב שהבוט יכתוב ממנו.</li>
+<li>אם מופיע המסך "Google לא אימתה את האפליקציה", לוחצים <b>מתקדם</b> ואז <b>המשך</b>. זה המפתח שלכם, אז אין בעיה.</li>
+<li>אם הבוט הוא ערוץ נפרד, מגדירים אותו כמנחה בערוץ השידור. אפשר ב-YouTube Studio, בהגדרות תחת "קהילה". אפשר גם בצ׳אט: לוחצים על השם של הבוט ובוחרים "הוספה כמנחה". בלי זה הבוט לא יוכל להעניש.</li>
+<li>מתחילים לשדר, לוחצים <b>התחבר</b> במעניש ומדביקים את הקישור לשידור החי.</li>
+</ol>
+
+<h2>בונוס: התראות ב-OBS</h2>
+<ol>
+<li>ב-OBS מוסיפים מקור (Source) מסוג <b>Browser</b>.</li>
+<li>בכתובת כותבים <code>http://localhost:4747/alerts</code>, ברוחב 1920 ובגובה 1080.</li>
+<li>מסמנים <b>Control audio via OBS</b> כדי לשמוע את הצלילים.</li>
+<li>במעניש לוחצים <b>התראת בדיקה</b>, וההתראה תופיע על המסך.</li>
+</ol>
+
+<p>נתקעתם? כתבו ל-<a href="mailto:ceo@bulu.ltd">ceo@bulu.ltd</a>.</p>
+</main>
+</body>
+</html>
