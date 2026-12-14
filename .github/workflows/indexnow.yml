@@ -1,0 +1,29 @@
+# IndexNow: אחרי כל דחיפה ל-main, מודיע לבינג (ולמנועים שמשתמשים ב-IndexNow) אילו דפים השתנו.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Submit changed pages
+        run: |
+          HOST=bulu.ltd
+          KEY=1c14e929a6645d2699584a890f6d77dd
+          URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' 'llms.txt' 'sitemap.xml' | while read f; do
+            case "$f" in
+              index.html) echo "https://$HOST/";;
+              */index.html) echo "https://$HOST/${f%index.html}";;
+              llms.txt|sitemap.xml) echo "https://$HOST/$f";;
+            esac
+          done | sort -u)
+          [ -z "$URLS" ] && { echo "No page changes"; exit 0; }
+          LIST=$(printf '%s\n' $URLS | head -10000 | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          echo "Submitting: $LIST"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":$LIST}"

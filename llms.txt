@@ -1,0 +1,23 @@
+# bulu.ltd
+
+> bulu.ltd is an independent Israeli venture by Avishay Bar Yishay that builds Hebrew-first web tools and apps for everyday needs, small businesses and community causes. Most projects are free and supported through Ko-fi (ko-fi.com/bulultd). Contact: ceo@bulu.ltd.
+
+Avishay also builds websites and apps for clients. Sites and tools he owns are closed on Shabbat and Jewish holidays.
+
+## Projects
+- [VanSpot (VanSpot)](https://vanspot.bulu.ltd): A community map of overnight spots for vans and caravans in Israel, kept up to date by the community. Status: in testing.
+- [Thumbnail Studio (Thumbnail Studio)](https://thumbnail.bulu.lol): Create thumbnails for YouTube, Instagram and TikTok. Free, no sign-up. Status: live.
+- [Grave Marker (Grave Marker)](https://gravemarker.bulu.ltd): Choose a cemetery or town, search for a name and see the exact grave location on a map. Starting with the Ofakim cemetery. Status: in development.
+- [Cardistan (כארדיסטאן)](https://cardistan.bulu.ltd): Digital card albums for schools, clubs and communities: turn photos into cards, open packs, collect and fight QWAR battles. Status: in development.
+- [Cashflow 101: Helper Sheet (קשפלואו 101: טופס עזר)](https://cashflow.bulu.ltd): A digital sheet for the Cashflow 101 board game, instead of pen and paper. Each player keeps their financial statement on their phone, and the banker sees everyone live, approves loans and sends market cards. Status: live.
+- [Smart Market (בורסה חכמה)](https://bursa.bulu.ltd): A stock market game for young people with real Tel Aviv Stock Exchange prices: get ₪100,000 in virtual money, build a portfolio, and learn diversification, patience and the cost of fees. Points for smart decisions, not gambling. Keeps Shabbat. Status: in testing.
+- [Generators (מחוללים)](https://tools.bulu.ltd): CV and business-plan generators: fill a short questionnaire, get a ready prompt for ChatGPT or Claude, and download a designed PDF. Free, in Hebrew. Status: in testing.
+- [Digital Business Card (כרטיס ביקור דיגיטלי)](https://tools.bulu.ltd/card/): Create a free digital business card: QR to scan, call and WhatsApp buttons, save-contact, gallery, videos, testimonials and a contact form. Installs to the home screen like an app. Status: in testing.
+- [GTA 6 in Hebrew (GTA 6 בעברית)](https://hebrewgta.bulu.lol): A Hebrew guide to GTA 6: every mission in order, safe codes, unique weapons, secrets and Easter eggs. Status: live.
+- [KITCHEN (KITCHEN)](https://kitchen.bulu.ltd): An app for soup kitchens: register recipients, mark arrivals by QR scan, get alerted when someone stops coming so you can check they are okay, and message everyone. Built as a volunteer project, starting with the Ofakim soup kitchen. Status: in development.
+- [Hamanish (המעניש)](https://bulu.ltd/hamanish/): A Hebrew chat bot for YouTube live streams: escalating punishments for disruptive viewers, points, games, OBS alerts and 22 skins. Runs on the streamer's own computer. Status: in testing.
+- [Kulampo (כולםפה)](https://kulampo.biz): All the artists you love in one place: posts, shows and talks, with alerts only for what interests you and near you. Artists run their own page, and fans follow, comment and join the fan group. Status: in development.
+
+## Free tools site
+- [tools.bulu.ltd](https://tools.bulu.ltd/): 18 free Hebrew tools for job seekers and small businesses. Details: https://tools.bulu.ltd/llms.txt
+- [About Avishay Bar Yishay](https://tools.bulu.ltd/about/)
