@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,"Segoe UI"
 header{display:flex;align-items:center;justify-content:flex-end;padding:22px 0}
 .logo{font-weight:800;letter-spacing:.14em;font-size:20px}
 .logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-inline-start:6px}
-.lang{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:99px;font:inherit;font-size:14px}
+.lang{border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 20px;min-height:48px;min-width:64px;border-radius:99px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .hero{padding:32px 0 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
 .side{display:flex;flex-direction:column;gap:16px}
 .hero>div:first-child{display:flex;flex-direction:column;gap:36px}
@@ -42,29 +42,29 @@ h2{font-size:24px;margin:48px 0 18px}
 .top{display:flex;align-items:center;justify-content:space-between}
 .ic img{width:100%;height:100%;border-radius:13px;display:block}
 .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
-.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.tag{font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 .tag.live{background:#E3F0EA;color:var(--grn);border-color:#BBD9CC}
 .card h3{margin:6px 0 0;font-size:20px}
-.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.card p{margin:0;color:var(--mut);font-size:17px;flex:1}
 .kofi{display:inline-block;margin-top:20px;background:var(--grn);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:12px 24px;border-radius:99px}
 .kofi:hover{filter:brightness(1.15)}
-.go{font-weight:700;color:var(--grn);text-decoration:none;margin-top:6px}
+.go{font-weight:700;color:var(--grn);text-decoration:none;margin-top:6px;font-size:17px;padding:6px 0}
 .dis .go{color:var(--mut)}
 .about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 .ph{width:120px;height:120px;border-radius:50%;background:repeating-linear-gradient(45deg,#E3DACA,#E3DACA 8px,#EFE7D8 8px,#EFE7D8 16px);display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center}
 .todo{background:#FFF3DF;border:1px dashed var(--acc);border-radius:8px;padding:2px 8px;color:#8A5200;font-size:14px}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.contact a{border:1px solid var(--line);border-radius:99px;padding:7px 16px;color:var(--ink);text-decoration:none;font-size:15px}
+.contact a{border:1px solid var(--line);border-radius:99px;padding:10px 18px;color:var(--ink);text-decoration:none;font-size:17px}
 .news{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
 .month b{font-size:17px}
-.month ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut);font-size:15px}
+.month ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut);font-size:17px}
 .month li{margin:6px 0}
 .card.more{background:transparent;border:2px dashed var(--line);align-items:center;justify-content:center;text-align:center;min-height:200px}
 .card.more b{font-size:18px}
 .soonwrap{position:relative;display:inline-block}
 .bubble{position:absolute;bottom:calc(100% + 8px);inset-inline-start:0;background:var(--ink);color:#fff;font-size:14px;padding:8px 12px;border-radius:12px;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:.18s}
 .bubble.on{opacity:1;transform:none}
-footer{margin:56px 0 28px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{margin:56px 0 28px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.hero .portrait{aspect-ratio:1/0.85}.hero .brand{max-width:340px;margin-inline:auto}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "bulu.ltd", "alternateName": "BULU", "url": "https://bulu.ltd/", "logo": "https://bulu.ltd/favicon-192.png", "email": "ceo@bulu.ltd", "description": "Independent Israeli venture building Hebrew-first web tools and apps for everyday needs, small businesses and community causes.", "sameAs": ["https://ko-fi.com/bulultd", "https://tools.bulu.ltd/"], "founder": {"@type": "Person", "name": "אבישי בר ישי", "alternateName": "Avishay Bar Yishay", "url": "https://tools.bulu.ltd/about/"}}</script>
@@ -97,9 +97,9 @@ footer{margin:56px 0 28px;padding-top:20px;border-top:1px solid var(--line);colo
 <div class="news">
 <div class="month"><b data-he="דצמבר 2026" data-en="December 2026">דצמבר 2026</b>
 <ul>
-<li data-he="עלה מרוץ העכברים (ratrace.bulu.ltd): משחק אוריינות כלכלית למבוגרים ולילדים, אונליין עם חברים או מול המחשב, עם ניקוד ותגים." data-en="Rat Race went live (ratrace.bulu.ltd): a financial literacy game for adults and kids, online with friends or against the computer, with points and badges.">עלה מרוץ העכברים (ratrace.bulu.ltd): משחק אוריינות כלכלית למבוגרים ולילדים, אונליין עם חברים או מול המחשב, עם ניקוד ותגים.</li>
-<li data-he="עלה מחולל כרטיס ביקור דיגיטלי (tools.bulu.ltd/card): כרטיס עם QR, כפתורי חיוג ווואטסאפ, גלריה, המלצות וטופס פניות, בחינם." data-en="A digital business card maker went live (tools.bulu.ltd/card): a card with QR, call and WhatsApp buttons, gallery, testimonials and a contact form, free.">עלה מחולל כרטיס ביקור דיגיטלי (tools.bulu.ltd/card): כרטיס עם QR, כפתורי חיוג ווואטסאפ, גלריה, המלצות וטופס פניות, בחינם.</li>
-<li data-he="עלה משחק הבורסה בורסה חכמה (bursa.bulu.ltd): תיק וירטואלי עם שערים אמיתיים מהבורסה בתל אביב, שמלמד להשקיע בחוכמה." data-en="Smart Market went live (bursa.bulu.ltd): a virtual portfolio with real Tel Aviv Stock Exchange prices that teaches smart investing.">עלה משחק הבורסה בורסה חכמה (bursa.bulu.ltd): תיק וירטואלי עם שערים אמיתיים מהבורסה בתל אביב, שמלמד להשקיע בחוכמה.</li>
+<li data-he="עלה לבדיקות מרוץ העכברים (ratrace.bulu.ltd): משחק אוריינות כלכלית למבוגרים ולילדים, אונליין עם חברים או מול המחשב, עם ניקוד ותגים." data-en="Rat Race is now open for testing (ratrace.bulu.ltd): a financial literacy game for adults and kids, online with friends or against the computer, with points and badges.">עלה לבדיקות מרוץ העכברים (ratrace.bulu.ltd): משחק אוריינות כלכלית למבוגרים ולילדים, אונליין עם חברים או מול המחשב, עם ניקוד ותגים.</li>
+<li data-he="עלה לבדיקות מחולל כרטיס ביקור דיגיטלי (tools.bulu.ltd/card): כרטיס עם QR, כפתורי חיוג ווואטסאפ, גלריה, המלצות וטופס פניות, בחינם." data-en="A digital business card maker is now open for testing (tools.bulu.ltd/card): a card with QR, call and WhatsApp buttons, gallery, testimonials and a contact form, free.">עלה לבדיקות מחולל כרטיס ביקור דיגיטלי (tools.bulu.ltd/card): כרטיס עם QR, כפתורי חיוג ווואטסאפ, גלריה, המלצות וטופס פניות, בחינם.</li>
+<li data-he="עלה לבדיקות משחק הבורסה בורסה חכמה (bursa.bulu.ltd): תיק וירטואלי עם שערים אמיתיים מהבורסה בתל אביב, שמלמד להשקיע בחוכמה." data-en="Smart Market is now open for testing (bursa.bulu.ltd): a virtual portfolio with real Tel Aviv Stock Exchange prices that teaches smart investing.">עלה לבדיקות משחק הבורסה בורסה חכמה (bursa.bulu.ltd): תיק וירטואלי עם שערים אמיתיים מהבורסה בתל אביב, שמלמד להשקיע בחוכמה.</li>
 <li data-he="עלה טופס עזר למשחק הקופסה קשפלואו 101 (cashflow.bulu.ltd): כל שחקן מנהל את הדוח שלו בטלפון, והבנקאי רואה את כולם." data-en="A helper sheet for the Cashflow 101 board game went live (cashflow.bulu.ltd): each player keeps their statement on their phone, and the banker sees everyone.">עלה טופס עזר למשחק הקופסה קשפלואו 101 (cashflow.bulu.ltd): כל שחקן מנהל את הדוח שלו בטלפון, והבנקאי רואה את כולם.</li>
 </ul></div>
 <div class="month"><b data-he="נובמבר 2026" data-en="November 2026">נובמבר 2026</b>
