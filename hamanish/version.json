@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "url": "https://bulu.ltd/hamanish/",
-  "notes_he": "",
-  "notes_en": ""
+  "notes_he": "חיבור בלי ליצור מפתחות, יוטיוב, טוויץ׳ וקיק יחד, חיבור אוטומטי ושכבת צופים למסך.",
+  "notes_en": "Connect without creating keys, YouTube, Twitch and Kick together, auto-connect, and an on-screen viewer count."
 }

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>מדריך חיבור ליוטיוב – המעניש | bulu.ltd</title>
-<meta name="description" content="מדריך צעד אחר צעד לחיבור המעניש ליוטיוב: יצירת מפתח Google, חיבור חשבון הבוט, התחברות לשידור והתראות ב-OBS.">
+<title>מדריך חיבור – המעניש | bulu.ltd</title>
+<meta name="description" content="מדריך צעד אחר צעד לחיבור המעניש ליוטיוב, לטוויץ׳ ולקיק, ולהצגת התראות ומספר צופים ב-OBS.">
 <link rel="canonical" href="https://bulu.ltd/hamanish/guide/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
@@ -33,69 +33,53 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
 <a class="skip" href="#main">דילוג לתוכן</a>
 <main id="main">
 <a href="/hamanish/">→ חזרה לדף של המעניש</a>
-<h1>מדריך: חיבור המעניש ליוטיוב</h1>
-<p class="lead">ההגדרה נעשית פעם אחת וכוללת שישה שלבים. לוקח בערך 10 דקות.</p>
-<p class="note">כל סטרימר יוצר מפתח Google משלו. ככה המכסה היומית של יוטיוב שייכת רק לכם ולא מתחלקת עם אחרים. זה חינם.</p>
+<h1>מדריך: חיבור המעניש</h1>
+<p class="lead">מחברים פעם אחת, וזה לוקח כמה דקות. אין צורך ליצור מפתחות.</p>
+<p class="note"><b>כדאי חשבון נפרד לבוט.</b> הבוט כותב בצ׳אט בשם החשבון שתחברו, ולכן נוח ליצור לו חשבון משלו בכל פלטפורמה. אפשר גם להשתמש בחשבון שלכם.</p>
 
-<h2>שלב 1: פרויקט ב-Google Cloud</h2>
+<h2>יוטיוב</h2>
 <ol>
-<li>נכנסים ל-<a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com</a> עם חשבון Google.</li>
-<li>יוצרים פרויקט חדש, למשל בשם <code>hamanish</code>. אפשר גם להשתמש בפרויקט קיים.</li>
+<li>במעניש נכנסים להגדרות ⚙ ובוחרים בלשונית <b>יוטיוב</b>.</li>
+<li>לוחצים <b>חבר את חשבון הבוט</b>. נפתח דפדפן, ובו בוחרים את <b>ערוץ</b> היוטיוב שהבוט יכתוב ממנו ומאשרים.</li>
+<li>אם מופיע המסך "Google לא אימתה את האפליקציה": האימות של המעניש בגוגל עדיין בתהליך. מי שרוצה להמשיך לוחץ <b>מתקדם</b> ואז <b>המשך</b>.</li>
+<li>אם הבוט הוא ערוץ נפרד, מגדירים אותו כמנחה: ב-YouTube Studio, בהגדרות תחת "קהילה". בלי זה הבוט לא יוכל להעניש.</li>
+<li>לא חובה: לוחצים <b>חבר את החשבון שלי</b>. זה נחוץ לשינוי שם השידור והתמונה, ולחיבור האוטומטי ביוטיוב.</li>
 </ol>
 
-<h2>שלב 2: הפעלת YouTube Data API v3</h2>
+<h2>טוויץ׳</h2>
 <ol>
-<li>נכנסים לדף של <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">YouTube Data API v3</a> ובודקים שלמעלה נבחר הפרויקט הנכון.</li>
-<li>לוחצים <b>Enable</b>. בסיום מופיע הכיתוב "API Enabled".</li>
+<li>בלשונית <b>טוויץ׳</b> כותבים את שם הערוץ שלכם.</li>
+<li>בדפדפן מתחברים לטוויץ׳ עם חשבון הבוט, ואז לוחצים במעניש <b>חבר את חשבון הבוט</b> ומאשרים.</li>
+<li>בצ׳אט שלכם בטוויץ׳ כותבים <code>/mod</code> ואחריו את שם חשבון הבוט.</li>
 </ol>
-<figure><img src="img/1-api.jpg" alt="דף YouTube Data API v3 ב-Google Cloud, עם הכיתוב API Enabled ליד כפתור Manage" width="800" height="308" loading="lazy"><figcaption>כך זה נראה אחרי ההפעלה.</figcaption></figure>
 
-<h2>שלב 3: מסך ההסכמה (Google Auth Platform)</h2>
+<h2>קיק</h2>
 <ol>
-<li>נכנסים ל-<a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a> ולוחצים <b>Get started</b>.</li>
-<li><b>App Information:</b> בשם האפליקציה כותבים <code>Hamanish</code>, בוחרים את המייל שלכם ולוחצים Next.</li>
-</ol>
-<figure><img src="img/2-app-info.jpg" alt="שלב App Information: שדה App name עם הערך Hamanish ושדה מייל תמיכה" width="667" height="360" loading="lazy"><figcaption>שם האפליקציה ומייל לתמיכה.</figcaption></figure>
-<ol start="3">
-<li><b>Audience:</b> בוחרים <b>External</b> ולוחצים Next.</li>
-</ol>
-<figure><img src="img/3-audience.jpg" alt="שלב Audience עם שתי אפשרויות: Internal ו-External" width="667" height="582" loading="lazy"><figcaption>בוחרים External.</figcaption></figure>
-<ol start="4">
-<li><b>Contact Information:</b> כותבים את המייל שלכם ולוחצים Next.</li>
-<li>מסמנים הסכמה למדיניות של Google ולוחצים <b>Create</b>.</li>
+<li>בלשונית <b>קיק</b> כותבים את שם הערוץ שלכם.</li>
+<li>בדפדפן מתחברים לקיק עם חשבון הבוט, ואז לוחצים במעניש <b>חבר את חשבון הבוט</b> ומאשרים.</li>
+<li>בצ׳אט שלכם בקיק כותבים <code>/mod</code> ואחריו את שם חשבון הבוט.</li>
 </ol>
 
-<h2>שלב 4: מעבר ל-In production</h2>
-<p>בלי השלב הזה, Google מנתקת את הבוט כל 7 ימים.</p>
+<h2>מתחילים שידור</h2>
 <ol>
-<li>בתפריט <b>Branding</b>, בשדה Application home page כותבים <code>https://bulu.ltd/hamanish/</code>. בשדה Privacy policy כותבים <code>https://bulu.ltd/hamanish/privacy/</code>. ב-Authorized domains מוסיפים <code>bulu.ltd</code>. לוחצים Save.</li>
-<li>בתפריט <b>Audience</b> לוחצים <b>Publish app</b> ואז <b>Confirm</b>.</li>
+<li>במסך הראשי לוחצים <b>התחבר</b>, ומסמנים את כל הפלטפורמות שאתם משדרים בהן עכשיו.</li>
+<li>אפשר להדליק <b>להתחבר לבד כשאני עולה לשידור</b>. המעניש צריך להיות פתוח, והוא יתחבר תוך כמה דקות.</li>
 </ol>
-<figure><img src="img/5-production.jpg" alt="חלון Push to production עם הכפתורים Cancel ו-Confirm" width="480" height="220" loading="lazy"><figcaption>מאשרים מעבר ל-production.</figcaption></figure>
+<p class="note">ביוטיוב יש מכסה יומית שמשותפת לכל המשתמשים במעניש. אם היא נגמרת, יוטיוב חוזר לעבוד למחרת, וטוויץ׳ וקיק ממשיכים כרגיל.</p>
 
-<h2>שלב 5: יצירת המפתח (Client)</h2>
-<ol>
-<li>בתפריט <b>Clients</b> לוחצים <b>Create client</b>.</li>
-<li>ב-Application type בוחרים <b>Desktop app</b> ולוחצים <b>Create</b>.</li>
-<li>מעתיקים את ה-<b>Client ID</b> ואת ה-<b>Client Secret</b>. את ה-Secret רואים רק פעם אחת.</li>
-</ol>
-<figure><img src="img/4-client.jpg" alt="טופס Create OAuth client ID, ובו Application type מוגדר ל-Desktop app" width="588" height="358" loading="lazy"><figcaption>סוג המפתח: Desktop app.</figcaption></figure>
-
-<h2>שלב 6: חיבור במעניש</h2>
-<ol>
-<li>במעניש נכנסים להגדרות ⚙ ובוחרים בלשונית <b>יוטיוב</b>. מדביקים את ה-Client ID ואת ה-Client Secret.</li>
-<li>לוחצים <b>חבר את חשבון הבוט</b>. נפתח דפדפן, ובו מתחברים ובוחרים את <b>ערוץ</b> היוטיוב שהבוט יכתוב ממנו.</li>
-<li>אם מופיע המסך "Google לא אימתה את האפליקציה", לוחצים <b>מתקדם</b> ואז <b>המשך</b>. זה המפתח שלכם, אז אין בעיה.</li>
-<li>אם הבוט הוא ערוץ נפרד, מגדירים אותו כמנחה בערוץ השידור. אפשר ב-YouTube Studio, בהגדרות תחת "קהילה". אפשר גם בצ׳אט: לוחצים על השם של הבוט ובוחרים "הוספה כמנחה". בלי זה הבוט לא יוכל להעניש.</li>
-<li>מתחילים לשדר, לוחצים <b>התחבר</b> במעניש ומדביקים את הקישור לשידור החי.</li>
-</ol>
-
-<h2>בונוס: התראות ב-OBS</h2>
+<h2>התראות ב-OBS</h2>
 <ol>
 <li>ב-OBS מוסיפים מקור (Source) מסוג <b>Browser</b>.</li>
 <li>בכתובת כותבים <code>http://localhost:4747/alerts</code>, ברוחב 1920 ובגובה 1080.</li>
 <li>מסמנים <b>Control audio via OBS</b> כדי לשמוע את הצלילים.</li>
 <li>במעניש לוחצים <b>התראת בדיקה</b>, וההתראה תופיע על המסך.</li>
+</ol>
+
+<h2>מספר הצופים על המסך</h2>
+<ol>
+<li>במעניש לוחצים <b>צופים על המסך</b>, מדליקים את המתג ובוחרים מיקום ועיצוב.</li>
+<li>ב-OBS מוסיפים מקור <b>Browser</b> עם הכתובת <code>http://localhost:4747/viewers</code>, במידות שמופיעות באותו חלון.</li>
+<li>כדי לראות איך זה נראה בלי שידור, לוחצים <b>הצג מספרים לדוגמה</b>.</li>
 </ol>
 
 <p>נתקעתם? כתבו ל-<a href="mailto:ceo@bulu.ltd">ceo@bulu.ltd</a>.</p>

@@ -30,9 +30,9 @@ ul{padding-inline-start:22px;margin:6px 0}
 <main id="main">
 <a href="/hamanish/">→ חזרה לדף של המעניש</a>
 <h1>מדיניות פרטיות – המעניש</h1>
-<p class="date">עודכנה לאחרונה: 13 בדצמבר 2026</p>
+<p class="date">עודכנה לאחרונה: 27 בדצמבר 2026</p>
 
-<p>המעניש הוא צ'אט בוט לשידורים חיים ביוטיוב, מבית bulu.ltd. הוא אפליקציה למחשב שרצה רק אצל הסטרימר. אין לנו שרת שמקבל את המידע, ואנחנו לא רואים אותו.</p>
+<p>המעניש הוא צ'אט בוט לשידורים חיים ביוטיוב, בטוויץ' ובקיק, מבית bulu.ltd. הוא אפליקציה למחשב שרצה רק אצל הסטרימר. אין לנו שרת שמקבל את המידע, ואנחנו לא רואים אותו.</p>
 
 <h2>במה האפליקציה משתמשת מחשבון Google</h2>
 <p>כשהסטרימר מחבר חשבון יוטיוב, האפליקציה מבקשת את ההרשאה <span dir="ltr">youtube.force-ssl</span>, ומשתמשת בה רק כדי:</p>
@@ -41,13 +41,14 @@ ul{padding-inline-start:22px;margin:6px 0}
 <li>לקרוא את הודעות הצ'אט של השידור החי שהסטרימר בחר.</li>
 <li>לכתוב הודעות בצ'אט בשם הערוץ שחובר.</li>
 <li>למחוק הודעות, לתת טיימאאוט, לחסום ולבטל חסימה בצ'אט של השידור, לפי פקודה של הסטרימר או המודים, או לפי פילטר שהסטרימר הגדיר.</li>
+<li>אם הסטרימר חיבר גם את חשבון הערוץ שלו: לבדוק אם יש שידור חי, להציג את מספר הצופים, ולשנות את שם השידור ואת התמונה הממוזערת שלו כשהסטרימר מבקש.</li>
 </ul>
-<p>האפליקציה לא ניגשת לסרטונים, למנויים, לנתוני הכנסות או לכל מידע אחר בחשבון.</p>
+<p>האפליקציה לא מעלה ולא מוחקת סרטונים, ולא ניגשת למנויים, לנתוני הכנסות או לכל מידע אחר בחשבון.</p>
 
 <h2>איזה מידע נשמר, ואיפה</h2>
 <p>כל המידע נשמר בקבצים על המחשב של הסטרימר בלבד, בתיקייה <span dir="ltr">%APPDATA%\BULU\hamanish</span>:</p>
 <ul>
-<li>טוקן ההתחברות ליוטיוב, כדי לא להתחבר מחדש בכל פעם.</li>
+<li>טוקני ההתחברות ליוטיוב, לטוויץ' ולקיק, כדי לא להתחבר מחדש בכל פעם.</li>
 <li>על הצופים שכתבו בצ'אט: השם המוצג, מזהה הערוץ, נקודות, רמת חום והיסטוריית עונשים.</li>
 <li>יומן פעולות של הבוט, וההגדרות של הסטרימר.</li>
 </ul>
@@ -56,6 +57,8 @@ ul{padding-inline-start:22px;margin:6px 0}
 <h2>שירותים חיצוניים</h2>
 <ul>
 <li><b>YouTube Data API של Google</b>, לפעולות שמפורטות למעלה. השימוש כפוף ל<a href="https://www.youtube.com/t/terms">תנאי השימוש של יוטיוב</a> ול<a href="https://policies.google.com/privacy">מדיניות הפרטיות של Google</a>.</li>
+<li><b>טוויץ' וקיק</b>, רק אם הסטרימר מחבר אותם: קריאת הצ'אט, כתיבה, מחיקה והענשה, מספר הצופים, ושינוי שם וקטגוריית השידור כשהסטרימר מבקש.</li>
+<li><b>בדיקת עדכונים</b>: האפליקציה קוראת מ-bulu.ltd את מספר הגרסה האחרונה. לא נשלח מידע על הסטרימר או על הצופים, אבל שרת האתר מקבל כתובת IP, כמו בכל אתר.</li>
 <li><b>Google Fonts</b>, להורדת גופנים לסקינים. בהורדה נשלחת לשרתי Google כתובת ה-IP של המחשב, כמו בכל אתר.</li>
 </ul>
 
@@ -74,9 +77,10 @@ ul{padding-inline-start:22px;margin:6px 0}
 
 <section class="en" lang="en">
 <h2>Privacy Policy – Hamanish (English summary)</h2>
-<p>Hamanish is a desktop chat bot for YouTube live streams by bulu.ltd. It runs only on the streamer's own computer; we operate no server and never receive any data.</p>
-<p><b>Google user data.</b> With the <code>youtube.force-ssl</code> scope, the app only reads the connected channel's name and ID, reads live chat messages of the stream the streamer selects, posts chat messages, and deletes messages, times out, bans and unbans users in that chat, on the streamer's or moderators' command or by filters the streamer configured. It does not access videos, subscribers, revenue or any other account data.</p>
-<p><b>Storage.</b> All data (the sign-in token, viewers' display names, channel IDs, points and punishment history, an action log and settings) is stored only in local files under <code>%APPDATA%\BULU\hamanish</code>. It is never sent to us or third parties, never sold and never used for advertising.</p>
+<p>Hamanish is a desktop chat bot for YouTube, Twitch and Kick live streams by bulu.ltd. It runs only on the streamer's own computer; we operate no server and never receive any data.</p>
+<p><b>Google user data.</b> With the <code>youtube.force-ssl</code> scope, the app only reads the connected channel's name and ID, reads live chat messages of the stream the streamer selects, posts chat messages, and deletes messages, times out, bans and unbans users in that chat, on the streamer's or moderators' command or by filters the streamer configured. If the streamer also connects the channel owner's account, the app finds the streamer's active broadcast, reads its viewer count, and updates that live stream's title and thumbnail when the streamer asks. It does not upload or delete videos, and does not access subscribers, revenue or any other account data.</p>
+<p><b>Other services.</b> If connected by the streamer, Twitch and Kick are used for the same chat, viewer count and stream title features. The app also checks bulu.ltd for the latest version number; no streamer or viewer data is sent.</p>
+<p><b>Storage.</b> All data (the sign-in tokens, viewers' display names, channel IDs, points and punishment history, an action log and settings) is stored only in local files under <code>%APPDATA%\BULU\hamanish</code>. It is never sent to us or third parties, never sold and never used for advertising.</p>
 <p><b>Limited Use.</b> Hamanish's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p><b>Deletion.</b> Disconnect in the app's settings or at <a href="https://myaccount.google.com/permissions">Google account permissions</a>, and delete the folder above to remove all data.</p>
 <p><b>Contact.</b> <a href="mailto:ceo@bulu.ltd">ceo@bulu.ltd</a></p>
